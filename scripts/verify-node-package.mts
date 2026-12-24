@@ -116,7 +116,8 @@ try {
       assert.ok(!name.endsWith(".ts"), `运行目录混入 TS 源码：${name}`);
     }
   }
-  for (const file of ["shared/game-core.js", "server/server.js", "shared/release.json", "shared/game/ai/policy/fleet/selected.json"]) {
+  assert.ok(existsSync(join(directory, "shared/game-core.js")), "制品缺少编译后的 shared/game-core.js");
+  for (const file of ["server/server.js", "shared/release.json", "shared/game/ai/policy/fleet/selected.json"]) {
     assert.deepEqual(readFileSync(join(directory, file)), readFileSync(file), `${file} 不应被重新转译或改写`);
   }
   execSync("npm ci --omit=dev --prefer-offline --no-audit --no-fund", { cwd: directory, stdio: "inherit" });
